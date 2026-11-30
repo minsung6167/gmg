@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import FilterSummary from '../components/FilterSummary'
 import './PlanAfter.css'
-import { fetchPlan, fetchPlanItems, updateStay, updateDayStart } from '../api/Plan'
+import { fetchPlan, fetchPlanItems, updateStay, updateDayStart, swapDays } from '../api/Plan'
 
 function itemName(item) {
     if (item.itemType === 'LUNCH') {
@@ -31,12 +31,17 @@ function PlanAfter() {
             .then(setItems)
             .finally(() => setLoading(false))
     }, [planId])
-
+    //총 일수 구하는 함수
     let maxDay = 0
     for (let i = 0; i < items.length; i++) {
         if (items[i].dayNumber > maxDay) {
             maxDay = items[i].dayNumber
         }
+    }
+    //각 일차를 배열에 담는 함수
+    let days = []
+    for (let day = 1; day <= maxDay; day++) {
+        days.push(day)
     }
 
     const shownItems = selectedDay === 0
@@ -92,18 +97,59 @@ function PlanAfter() {
                         >
                             전체
                         </button>
-                        {Array.from({ length: maxDay }, (_, i) => i + 1).map((day) => (
-                            <button
-                                key={day}
-                                className={selectedDay === day ? 'pa-tab active' : 'pa-tab'}
-                                onClick={() => setSelectedDay(day)}
-                            >
-                                {day}일차
-                            </button>
+                        {days.map((day) => (
+                            selectedDay === day ? (
+                                <>
+                                    {day > 1 && (
+                                        <button
+                                            type="button"
+                                            className="pa-day-arrow"
+                                            title={`${day - 1}일차와 바꾸기`}
+                                            onClick={() => {
+                                                swapDays(planId, day, day - 1)
+                                                    .then((nextItems) => {
+                                                        if (nextItems !== null) {
+                                                            setItems(nextItems)
+                                                        }
+                                                    })
+                                            }}
+                                        >
+                                            ‹
+                                        </button>
+                                    )}
+                                    <div key={day} className="pa-tab active">
+                                        {day}일차
+                                    </div>
+                                    {day < maxDay && (
+                                        <button
+                                            type="button"
+                                            className="pa-day-arrow"
+                                            title={`${day + 1}일차와 바꾸기`}
+                                            onClick={() => {
+                                                swapDays(planId, day, day + 1)
+                                                    .then((nextItems) => {
+                                                        if (nextItems !== null) {
+                                                            setItems(nextItems)
+                                                        }
+                                                    })
+                                            }}
+                                        >
+                                            ›
+                                        </button>
+                                    )}
+                                </>
+                            ) : (
+                                <button
+                                    key={day}
+                                    className="pa-tab"
+                                    onClick={() => setSelectedDay(day)}
+                                >
+                                    {day}일차
+                                </button>
+                            )
                         ))}
                     </div>
                 </div>
-
                 <div className="schedule-area">
                     <div className="pa-toolbar">
                         {selectedDay !== 0 && shownItems.length > 0 && (

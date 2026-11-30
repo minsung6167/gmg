@@ -129,4 +129,8 @@ public class PlanItem {
     public void setWarning(String warning) {
         this.warning = warning;
     }
+
+    public void setDayNumber(int dayNumber) {
+        this.dayNumber = dayNumber;
+    }
 }

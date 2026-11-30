@@ -11,6 +11,8 @@
 
 .day-tabs-area {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
 }
 
 .schedule-area {
@@ -25,11 +27,31 @@
 
 .pa-tabs {
     display: flex;
+    align-items: center;
     gap: 8px;
     padding: 12px 16px;
+    overflow-x: auto;
+}
+
+.pa-day-arrow {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #38B3FF;
+    color: #38B3FF;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 .pa-tab {
+    flex-shrink: 0;
     padding: 6px 14px;
     border: 1px solid #e0e0e0;
     border-radius: 999px;
@@ -124,12 +146,6 @@
 }
 
 .plan-after .map-area {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    z-index: 1;
     flex: none;
     height: 220px;
 }

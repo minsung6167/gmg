@@ -79,3 +79,16 @@ export async function updateDayStart(planId, dayNumber, startTime) {
     }
     return res.json()
 }
+
+export async function swapDays(planId, dayNumber, otherDay) {
+    const res = await fetch(`${BASE_URL}/api/plans/${planId}/days/${dayNumber}/swap`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ otherDay }),
+    })
+    if (!res.ok) {
+        return null
+    }
+    return res.json()
+}
