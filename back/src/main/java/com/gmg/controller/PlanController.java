@@ -140,4 +140,19 @@ public class PlanController {
         String startTime = (String) request.get("startTime");
         return ResponseEntity.ok(planService.updateDayStart(id, dayNumber, startTime));
     }
+
+    @PutMapping("/{id}/days/{dayNumber}/swap")
+    public ResponseEntity<?> swapDays(@PathVariable Long id, @PathVariable int dayNumber,
+            @RequestBody Map<String, Object> request, HttpServletRequest httpRequest) {
+        Long userNo = getLoginUserNo(httpRequest);
+        if (userNo == null) {
+            return ResponseEntity.status(401).build();
+        }
+        Plan plan = planService.getMyPlan(id, userNo);
+        if (plan == null) {
+            return ResponseEntity.status(404).build();
+        }
+        int otherDay = Integer.parseInt(String.valueOf(request.get("otherDay")));
+        return ResponseEntity.ok(planService.swapDays(id, dayNumber, otherDay));
+    }
 }

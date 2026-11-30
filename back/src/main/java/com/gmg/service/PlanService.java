@@ -233,4 +233,26 @@ public class PlanService {
         }
         return planItemRepository.findByPlanIdOrderByDayNumberAscOrderInDayAsc(planId);
     }
+
+    public List<PlanItem> swapDays(Long planId, int dayNumber, int otherDay) {
+        List<PlanItem> items = planItemRepository.findByPlanIdOrderByDayNumberAscOrderInDayAsc(planId);
+        for (PlanItem item : items) {
+            if (item.getDayNumber() == dayNumber) {
+                item.setDayNumber(0);
+            }
+        }
+        for (PlanItem item : items) {
+            if (item.getDayNumber() == otherDay) {
+                item.setDayNumber(dayNumber);
+                planItemRepository.save(item);
+            }
+        }
+        for (PlanItem item : items) {
+            if (item.getDayNumber() == 0) {
+                item.setDayNumber(otherDay);
+                planItemRepository.save(item);
+            }
+        }
+        return planItemRepository.findByPlanIdOrderByDayNumberAscOrderInDayAsc(planId);
+    }
 }
