@@ -61,6 +61,13 @@
     		<scope>runtime</scope>
 		</dependency>
 
+		<!-- 네이버 검색 페이지 HTML을 읽어서 별점을 뽑을 때 사용 -->
+  <dependency>
+      <groupId>org.jsoup</groupId>
+      <artifactId>jsoup</artifactId>
+      <version>1.18.3</version>
+  </dependency>
+ 
 	</dependencies>
 
 	<build>

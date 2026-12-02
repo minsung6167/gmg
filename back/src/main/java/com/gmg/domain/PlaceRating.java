@@ -51,4 +51,9 @@ public class PlaceRating {
     public Double getRating() {
         return rating;
     }
+
+    // 이미 place_rating에 그 장소 별점이 있으면 덮어쓰기할 때 사용
+    public void setRating(Double rating) {
+        this.rating = rating;
+    }
 }
