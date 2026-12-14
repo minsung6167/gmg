@@ -1,8 +1,11 @@
 package com.gmg.dao;
 
-import com.gmg.domain.PlaceRating;
+import java.util.List;
 import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.gmg.domain.PlaceRating;
 
 /*
  * place_rating 테이블 접근용
@@ -20,4 +23,7 @@ public interface PlaceRatingRepository extends
      * Optional: 있으면 값, 없으면 empty (아직 별점 없는 장소 대비)
      */
     Optional<PlaceRating> findByContentId(Long contentId);
+
+    // TOP20: 여러 contentId의 별점을 한 번에 조회
+    List<PlaceRating> findByContentIdIn(List<Long> contentIds);
 }
