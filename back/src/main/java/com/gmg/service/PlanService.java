@@ -5,6 +5,8 @@ import com.gmg.dao.PlanRepository;
 import com.gmg.domain.Favorite;
 import com.gmg.domain.Plan;
 import com.gmg.domain.PlanItem;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -80,10 +82,8 @@ public class PlanService {
             List items = (List) dayMap.get("items");
 
             List<Favorite> group = groups.get(groupIndex);
-            int[][] table = kakaoRouteService.getTravelTable(group, plan.isHasCar());
             LocalTime clock = LocalTime.of(10, 0);
             int dayMinutes = 10 * 60;
-            Long lastPlaceId = null;
 
             for (int i = 0; i < items.size(); i++) {
                 Map item = (Map) items.get(i);
@@ -98,7 +98,6 @@ public class PlanService {
                 Double mapy = null;
                 if (type.equals("PLACE")) {
                     placeId = ((Number) item.get("placeId")).longValue();
-                    lastPlaceId = placeId;
                     for (Favorite place : places) {
                         if (place.getPlaceId().equals(placeId)) {
                             placeName = place.getPlaceName();
@@ -109,28 +108,36 @@ public class PlanService {
                 }
 
                 Integer travelMinutes = null;
-                if (i < items.size() - 1) {
-                    Map nextItem = (Map) items.get(i + 1);
-                    String nextType = (String) nextItem.get("type");
-                    if (nextType.equals("PLACE") == false) {
-                        travelMinutes = 0;
-                    } else {
-                        Long fromId = placeId;
-                        if (fromId == null) {
-                            fromId = lastPlaceId;
+                String travelMode = null;
+                String travelDetail = null;
+                if (type.equals("PLACE") && mapx != null && mapy != null) {
+                    for (int n = i + 1; n < items.size(); n++) {
+                        Map nextItem = (Map) items.get(n);
+                        if ("PLACE".equals(nextItem.get("type")) == false) {
+                            continue;
                         }
                         Long toId = ((Number) nextItem.get("placeId")).longValue();
-                        int from = 0;
-                        int to = 0;
-                        for (int g = 0; g < group.size(); g++) {
-                            if (group.get(g).getPlaceId().equals(fromId)) {
-                                from = g;
-                            }
-                            if (group.get(g).getPlaceId().equals(toId)) {
-                                to = g;
+                        if (placeId != null && placeId.equals(toId)) {
+                            break;
+                        }
+                        Double toX = null;
+                        Double toY = null;
+                        for (Favorite place : places) {
+                            if (place.getPlaceId().equals(toId)) {
+                                toX = place.getMapx();
+                                toY = place.getMapy();
                             }
                         }
-                        travelMinutes = table[from][to];
+                        if (toX != null && toY != null) {
+                            KakaoRouteService.Travel travel = kakaoRouteService.chooseTravel(
+                                    mapx, mapy, toX, toY, plan.isHasCar());
+                            if (travel.getMode() != null) {
+                                travelMinutes = travel.getMinutes();
+                                travelMode = travel.getMode();
+                                travelDetail = travel.getDetail();
+                            }
+                        }
+                        break;
                     }
                 }
 
@@ -144,6 +151,9 @@ public class PlanService {
                         planId, dayNumber, i, type,
                         placeId, placeName, mapx, mapy,
                         startTime, stayMinutes, travelMinutes, reason, warning);
+                planItem.setTravelMode(travelMode);
+                planItem.setTravelDetail(travelDetail);
+
                 planItemRepository.save(planItem);
 
                 clock = clock.plusMinutes(stayMinutes);
@@ -255,4 +265,127 @@ public class PlanService {
         }
         return planItemRepository.findByPlanIdOrderByDayNumberAscOrderInDayAsc(planId);
     }
+
+    public List<PlanItem> reorderDay(Long planId, int dayNumber, List<Long> itemIds) {
+        Plan plan = planRepository.findById(planId).orElse(null);
+        if (plan == null || itemIds == null) {
+            return null;
+        }
+        List<PlanItem> items = planItemRepository.findByPlanIdOrderByDayNumberAscOrderInDayAsc(planId);
+        List<PlanItem> dayItems = new ArrayList<>();
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).getDayNumber() == dayNumber) {
+                dayItems.add(items.get(i));
+            }
+        }
+        if (dayItems.isEmpty() || dayItems.size() != itemIds.size()) {
+            return null;
+        }
+        String startTime = dayItems.get(0).getStartTime();
+        if (startTime == null || startTime.equals("")) {
+            return null;
+        }
+        List<PlanItem> ordered = new ArrayList<>();
+        for (int i = 0; i < itemIds.size(); i++) {
+            PlanItem found = null;
+            for (int j = 0; j < dayItems.size(); j++) {
+                if (dayItems.get(j).getId().equals(itemIds.get(i))) {
+                    found = dayItems.get(j);
+                }
+            }
+            if (found == null) {
+                return null;
+            }
+            ordered.add(found);
+        }
+        for (int i = 0; i < ordered.size(); i++) {
+            for (int j = i + 1; j < ordered.size(); j++) {
+                if (ordered.get(i).getId().equals(ordered.get(j).getId())) {
+                    return null;
+                }
+            }
+        }
+        Map<String, KakaoRouteService.Travel> knownTravel = new HashMap<>();
+        for (int i = 0; i < dayItems.size(); i++) {
+            PlanItem item = dayItems.get(i);
+            if ("PLACE".equals(item.getItemType()) == false || item.getPlaceId() == null
+                    || item.getTravelMode() == null || item.getTravelMinutes() == null) {
+                continue;
+            }
+            Long toId = null;
+            for (int n = i + 1; n < dayItems.size(); n++) {
+                if ("PLACE".equals(dayItems.get(n).getItemType())) {
+                    toId = dayItems.get(n).getPlaceId();
+                    break;
+                }
+            }
+            if (toId != null && item.getPlaceId().equals(toId) == false) {
+                knownTravel.put(item.getPlaceId() + ":" + toId,
+                        new KakaoRouteService.Travel(item.getTravelMinutes(), item.getTravelMode(),
+                                item.getTravelDetail()));
+            }
+        }
+
+        LocalTime clock = LocalTime.parse(startTime);
+        int dayMinutes = clock.getHour() * 60 + clock.getMinute();
+        for (int i = 0; i < ordered.size(); i++) {
+            PlanItem item = ordered.get(i);
+            item.setOrderInDay(i);
+            item.setStartTime(clock.toString());
+
+            Integer travelMinutes = null;
+            String travelMode = null;
+            String travelDetail = null;
+            if ("PLACE".equals(item.getItemType()) && item.getMapx() != null && item.getMapy() != null
+                    && item.getPlaceId() != null) {
+                PlanItem nextPlace = null;
+                for (int n = i + 1; n < ordered.size(); n++) {
+                    if ("PLACE".equals(ordered.get(n).getItemType())) {
+                        nextPlace = ordered.get(n);
+                        break;
+                    }
+                }
+                if (nextPlace != null && nextPlace.getMapx() != null && nextPlace.getMapy() != null
+                        && nextPlace.getPlaceId() != null
+                        && item.getPlaceId().equals(nextPlace.getPlaceId()) == false) {
+                    String key = item.getPlaceId() + ":" + nextPlace.getPlaceId();
+                    KakaoRouteService.Travel travel = knownTravel.get(key);
+                    if (travel == null) {
+                        travel = kakaoRouteService.chooseTravel(
+                                item.getMapx(), item.getMapy(), nextPlace.getMapx(), nextPlace.getMapy(),
+                                plan.isHasCar());
+                        knownTravel.put(key, travel);
+                    }
+                    if (travel.getMode() != null) {
+                        travelMinutes = travel.getMinutes();
+                        travelMode = travel.getMode();
+                        travelDetail = travel.getDetail();
+                    }
+                }
+            }
+            item.setTravelMode(travelMode);
+            item.setTravelDetail(travelDetail);
+            item.setTravelMinutes(travelMinutes);
+            if (dayMinutes + item.getStayMinutes() >= 24 * 60) {
+                if (item.getWarning() == null || item.getWarning().equals("")) {
+                    item.setWarning("자정을 넘깁니다");
+                }
+            } else if (item.getWarning() != null && item.getWarning().equals("자정을 넘깁니다")) {
+                item.setWarning(null);
+            }
+            clock = clock.plusMinutes(item.getStayMinutes());
+            if (travelMinutes != null) {
+                clock = clock.plusMinutes(travelMinutes);
+            }
+            dayMinutes = dayMinutes + item.getStayMinutes();
+            if (travelMinutes != null) {
+                dayMinutes = dayMinutes + travelMinutes;
+            }
+        }
+        for (int i = 0; i < ordered.size(); i++) {
+            planItemRepository.save(ordered.get(i));
+        }
+        return planItemRepository.findByPlanIdOrderByDayNumberAscOrderInDayAsc(planId);
+    }
+
 }

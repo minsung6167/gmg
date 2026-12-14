@@ -15,6 +15,8 @@ import com.gmg.domain.Plan;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -154,5 +156,32 @@ public class PlanController {
         }
         int otherDay = Integer.parseInt(String.valueOf(request.get("otherDay")));
         return ResponseEntity.ok(planService.swapDays(id, dayNumber, otherDay));
+    }
+
+    @PutMapping("/{id}/days/{dayNumber}/order")
+    public ResponseEntity<?> reorderDay(@PathVariable Long id, @PathVariable int dayNumber,
+            @RequestBody Map<String, Object> request, HttpServletRequest httpRequest) {
+        Long userNo = getLoginUserNo(httpRequest);
+        if (userNo == null) {
+            return ResponseEntity.status(401).build();
+        }
+        Plan plan = planService.getMyPlan(id, userNo);
+        if (plan == null) {
+            return ResponseEntity.status(404).build();
+        }
+        Object rawIds = request.get("itemIds");
+        if (rawIds instanceof List == false) {
+            return ResponseEntity.badRequest().build();
+        }
+        List raw = (List) rawIds;
+        List<Long> itemIds = new ArrayList<>();
+        for (int i = 0; i < raw.size(); i++) {
+            itemIds.add(Long.valueOf(String.valueOf(raw.get(i))));
+        }
+        Object items = planService.reorderDay(id, dayNumber, itemIds);
+        if (items == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(items);
     }
 }

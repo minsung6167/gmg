@@ -92,3 +92,16 @@ export async function swapDays(planId, dayNumber, otherDay) {
     }
     return res.json()
 }
+
+export async function reorderDay(planId, dayNumber, itemIds) {
+    const res = await fetch(`${BASE_URL}/api/plans/${planId}/days/${dayNumber}/order`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ itemIds }),
+    })
+    if (!res.ok) {
+        return null
+    }
+    return res.json()
+}
