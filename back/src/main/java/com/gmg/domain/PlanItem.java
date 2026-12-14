@@ -37,6 +37,11 @@ public class PlanItem {
 
     private Integer travelMinutes;
 
+    private String travelMode;
+
+    @Column(columnDefinition = "TEXT")
+    private String travelDetail;
+
     private String reason;
 
     private String warning;
@@ -132,5 +137,29 @@ public class PlanItem {
 
     public void setDayNumber(int dayNumber) {
         this.dayNumber = dayNumber;
+    }
+
+    public void setOrderInDay(int orderInDay) {
+        this.orderInDay = orderInDay;
+    }
+
+    public void setTravelMinutes(Integer travelMinutes) {
+        this.travelMinutes = travelMinutes;
+    }
+
+    public String getTravelMode() {
+        return travelMode;
+    }
+
+    public String getTravelDetail() {
+        return travelDetail;
+    }
+
+    public void setTravelMode(String travelMode) {
+        this.travelMode = travelMode;
+    }
+
+    public void setTravelDetail(String travelDetail) {
+        this.travelDetail = travelDetail;
     }
 }

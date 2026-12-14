@@ -16,7 +16,7 @@ import org.springframework.http.HttpHeaders;
 
 @Service
 public class GeminiService {
-    private static final String URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent";
+    private static final String URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
     @Value("${gemini.api.key}")
     private String apiKey;
