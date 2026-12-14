@@ -6,7 +6,6 @@
     position: relative;
 }
 
-/* 지도 위에 떠 있는 필터 패널/요약 바 영역 */
 .filter-area {
     position: absolute;
     top: 0;
@@ -14,16 +13,13 @@
     right: 0;
     z-index: 20;
     display: flex;
-    /* 추가 */
     justify-content: center;
 }
 
 .filter-save-btn {
     width: 98%;
     margin: 4px auto 0;
-    /* auto로 좌우 가운데 정렬 */
     display: block;
-    margin-top: 3px;
     background: #2f22e1;
     color: #fff;
     border: none;
@@ -38,7 +34,6 @@
     background: #2114d4;
 }
 
-/* 카카오맵을 화면 전체 배경으로 깔아주는 영역 */
 .home-page .map-area {
     position: absolute;
     top: 0;
@@ -65,9 +60,6 @@
     z-index: 10;
 }
 
-
-
-/* "랜덤 돌리기" 버튼 스타일 */
 .random-btn {
     background-color: #2f22e1;
     color: white;
@@ -78,7 +70,6 @@
     font-weight: 600;
     cursor: pointer;
     width: 100%;
-    /* 추가 — 원하는 가로 길이로 조절 */
 }
 
 .random-btn:hover {
@@ -101,20 +92,18 @@
     cursor: pointer;
 }
 
-/* "다시 돌리기" — 흰 배경에 테두리만 있는 보조 버튼 */
 .result-btn--secondary {
     background: #fff;
-    color: #494cfc;
-    border: 1px solid #ddd;
+    color: #2f22e1;
+    border: 1.5px solid #c5c8f5;
 }
 
 .result-btn--secondary:hover {
-    background: #f5f5f5;
+    background: #f5f5ff;
 }
 
-/* "이 지역으로 계획짜기" — 진한 그라데이션 메인 버튼 */
 .result-btn--primary {
-    background: linear-gradient(135deg, #2f22e1, #2114d4);
+    background: #2f22e1;
     color: #fff;
 }
 
@@ -122,34 +111,153 @@
     opacity: 0.9;
 }
 
-
-.result-btn:hover {
-    background-color: #f4f4f4;
-}
-
+/* ===== 지역 정보 패널 (우리 클래스 + Figma 수치)
+  ===== */
 .city-info {
     position: absolute;
-    bottom: 100px;
     left: 20px;
     right: 20px;
+    bottom: 100px;
+    height: 300px;
     z-index: 10;
-    background: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #f2f0ff;
     border-radius: 20px;
-    padding: 16px 20px;
-    box-sizing: border-box;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
 }
 
+/* 지역명/설명 = 흰색 상단 */
 .city-info h3 {
-    margin: 0 0 6px;
+    margin: 0;
+    padding: 11px 20px 6px;
     font-size: 18px;
     font-weight: 700;
     color: #222;
+    background: #ffffff;
+    flex-shrink: 0;
 }
 
-.city-info p {
+.city-info>p {
     margin: 0;
+    padding: 0 20px 11px;
     font-size: 14px;
     color: #666;
     line-height: 1.4;
+    background: #ffffff;
+    border-bottom: 1px solid #ddd9ff;
+    flex-shrink: 0;
+}
+
+/* 탭 4등분 */
+.theme-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,
+                1fr));
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 12px 14px 0;
+}
+
+.theme-tabs button {
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid #d5d0ff;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #5d5792;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.theme-tabs button.active {
+    border-color: #2f22e1;
+    background: #2f22e1;
+    color: #fff;
+}
+
+/* 장소 목록 */
+.spot-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0 14px 16px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b9b2f2 transparent;
+}
+
+.spot-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.spot-list::-webkit-scrollbar-thumb {
+    background: #b9b2f2;
+    border-radius: 999px;
+}
+
+.spot-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 10px;
+    border: 1px solid rgba(213, 208, 255, 0.8);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.82);
+}
+
+.spot-rank {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #e4e0ff;
+    color: #2f22e1;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.spot-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.spot-title {
+    color: #2b2850;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spot-desc {
+    margin: 0;
+    color: #77719f;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spot-cat {
+    flex-shrink: 0;
+    color: #6c64a8;
+    font-size: 10px;
+    font-weight: 600;
 }
