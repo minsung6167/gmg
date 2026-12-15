@@ -52,9 +52,9 @@ function PlanBefore() {
                                 <img className="fav-photo" src={favorite.placeImage} alt={favorite.placeName} />
                                 <div className="fav-info">
                                     <h3 className="fav-name">{favorite.placeName}</h3>
-                                    <p className="fav-rating">
+                                    {/* <p className="fav-rating">
                                         {favorite.rating !== null ? `★ ${favorite.rating}` : '평점 없음'}
-                                    </p>
+                                    </p> */}
                                 </div>
                             </li>
                         ))}
