@@ -68,6 +68,10 @@ public class Favorite {
         return rating;
     }
 
+    public void setRating(Double rating) {
+        this.rating = rating;
+    }
+
     public Double getMapx() {
         return mapx;
     }
