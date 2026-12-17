@@ -105,7 +105,7 @@ function PlanList() {
     })
 
     return (
-        <div className="page plan-list-page">
+        <div className="page plan-list-page gmg-app">
             <header className="journey-header">
                 <div className="journey-top">
                     <button

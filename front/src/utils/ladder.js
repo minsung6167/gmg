@@ -74,7 +74,7 @@ export function getPointAtT(points, t) {
 
 export function drawLadder(ctx, n, rungs, width) {
     ctx.clearRect(0, 0, width, TOP_PAD + ROWS * ROW_HEIGHT + 30)
-    ctx.strokeStyle = '#CBD5E1'
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)'
     ctx.lineWidth = 2
 
     for (let i = 0; i < n; i++) {

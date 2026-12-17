@@ -6,9 +6,12 @@
     max-width: 430px;
     margin: 0 auto;
     height: 60px;
-    background: #ffffff;
-    border-top: 1px solid #e0e0e0;
+    background: rgba(10, 18, 30, 0.72);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
     display: flex;
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    z-index: 20;
 }
 
 .nav-item {
@@ -17,13 +20,15 @@
     justify-content: center;
     align-items: center;
     text-decoration: none;
-    color: #999999;
+    color: rgba(255, 255, 255, 0.52);
     font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
 }
 
 .nav-item.active {
-    color: #38B3FF;
-    font-weight: 700;
+    color: #fff;
+    font-weight: 800;
 }
 
 .nav-indicator {
@@ -32,6 +37,7 @@
     left: 0;
     width: calc(100% / 3);
     height: 3px;
-    background: #38B3FF;
+    background: #494cfc;
+    border-radius: 0 0 2px 2px;
     transition: transform 0.3s ease;
 }

@@ -1,45 +1,41 @@
-tool.fix {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    background: #F7FAFC;
-}
-
 .tool-page {
     flex: 1;
-    padding: 24px 20px 90px;
+    padding: 20px 16px 24px;
+    background: transparent;
+    color: #fff;
 }
 
 .tool-page h2 {
-    font-size: 20px;
-    font-weight: 700;
-    color: #1A2733;
-    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin: 4px 2px 16px;
 }
 
 .tool-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
 }
 
 .tool-card {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     width: 100%;
-    padding: 18px;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    background: #ffffff;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    background: rgba(10, 18, 30, 0.14);
     cursor: pointer;
     text-align: left;
-    transition: 0.15s;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
 }
 
 .tool-card:hover {
     border-color: #494cfc;
-    box-shadow: 0 2px 10px rgba(56, 179, 255, 0.12);
 }
 
 .tool-icon {
@@ -50,7 +46,7 @@ tool.fix {
     align-items: center;
     justify-content: center;
     border-radius: 12px;
-    background: #EEF0FF;
+    background: rgba(73, 76, 252, 0.28);
     color: #494cfc;
 }
 
@@ -63,10 +59,10 @@ tool.fix {
 .tool-title {
     font-size: 16px;
     font-weight: 700;
-    color: #1A2733;
+    color: #fff;
 }
 
 .tool-desc {
     font-size: 13px;
-    color: #64748B;
+    color: rgba(255, 255, 255, 0.7);
 }

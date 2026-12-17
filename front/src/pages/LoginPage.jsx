@@ -21,7 +21,18 @@ function LoginPage() {
     }
 
     return (
-        <div className="page">
+        <div className="page auth-page">
+            <header className="auth-header">
+                <button
+                    type="button"
+                    className="auth-back"
+                    onClick={() => navigate('/')}
+                    aria-label="시작 화면으로"
+                >
+                    ‹
+                </button>
+                <span className="auth-brand">GMG</span>
+            </header>
             <div className="login-fix">
                 <div className="login-page">
                     <h2>로그인</h2>

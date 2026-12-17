@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import FooterNavBar from '../components/FooterNavBar'
 import { generateRungs, LADDER_CONFIG } from '../utils/ladder'
 import { useLadderAnimation } from '../hooks/useLadderAnimation'
 import arrowLeft from '../assets/arrow-left.svg'
@@ -56,7 +55,7 @@ function LadderPage() {
     }
 
     return (
-        <div className="page">
+        <div className="page gmg-app">
             <div className="ladder-page">
                 <div className="top-bar">
                     <button
@@ -170,7 +169,6 @@ function LadderPage() {
                     <p className="empty-text">2명 이상 추가해야 사다리를 탈 수 있어요</p>
                 )}
             </div>
-            <FooterNavBar />
         </div>
     )
 }

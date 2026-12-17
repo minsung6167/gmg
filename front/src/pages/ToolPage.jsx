@@ -1,5 +1,4 @@
 import { useNavigate, useParams } from 'react-router-dom'
-import FooterNavBar from '../components/FooterNavBar'
 import circleDollarSign from '../assets/circle-dollar-sign.svg'
 import squareCheckBig from '../assets/square-check-big.svg'
 import roulette from '../assets/roulette.png'
@@ -38,7 +37,7 @@ function ToolPage() {
     const { planId } = useParams()
 
     return (
-        <div className="page">
+        <div className="page gmg-app">
             <div className="tool-page">
                 <h2>도구</h2>
                 <div className="tool-list">
@@ -57,7 +56,6 @@ function ToolPage() {
                     ))}
                 </div>
             </div>
-            <FooterNavBar />
         </div>
     )
 }

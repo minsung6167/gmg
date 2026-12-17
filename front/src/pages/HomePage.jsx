@@ -168,7 +168,7 @@ function HomePage() {
             <div className="home-page">
                 <div className="filter-area">
                     {isFilterOpen ? (
-                        <div className="filter-panel">
+                        <div className="filter-panel gmg-filter-glass">
                             <FilterBar filters={filters} onChange={handleChange} />
                             <button className="filter-save-btn" onClick={() => setIsFilterOpen(false)}>
                                 필터 저장

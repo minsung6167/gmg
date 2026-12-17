@@ -1,89 +1,100 @@
 .login-fix {
+    position: relative;
+    z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    background: #F8FAFC;
+    flex: 1;
+    min-height: 0;
+    padding: 16px;
 }
 
 .login-page {
-    width: 360px;
-    padding: 40px 32px;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    max-width: 360px;
+    padding: 28px 22px 22px;
+    background: rgba(10, 18, 30, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 20px;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
     text-align: center;
 }
 
 .login-page h2 {
-    margin-bottom: 28px;
+    margin: 0 0 22px;
     font-size: 22px;
-    font-weight: 700;
-    color: #1E293B;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(10, 12, 32, 0.45);
 }
 
 .login-page form {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 .login-page input {
     padding: 12px 14px;
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 12px;
     font-size: 14px;
-    background: #F8FAFC;
-    color: #1E293B;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
     outline: none;
-    transition: 0.15s;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .login-page input::placeholder {
-    color: #94A3B8;
+    color: rgba(255, 255, 255, 0.62);
 }
 
 .login-page input:focus {
-    border-color: #38b3ff;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(56, 179, 255, 0.15);
+    border-color: #494cfc;
+    background: #494cfc;
+    box-shadow: none;
 }
 
 .login-page .error {
-    margin: 4px 0 0;
+    margin: 0;
     font-size: 13px;
-    color: #EF4444;
+    color: #ffb4b4;
     text-align: left;
 }
 
 .login-page button[type="submit"] {
-    margin-top: 6px;
+    margin-top: 4px;
     padding: 13px;
     border: none;
-    border-radius: 8px;
-    background: #38b3ff;
+    border-radius: 14px;
+    background: #494cfc;
     color: #ffffff;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.15s;
+    box-shadow: 0 10px 20px rgba(73, 76, 252, 0.28);
 }
 
 .login-page button[type="submit"]:hover {
-    background: #1f9ced;
+    transform: translateY(-1px);
 }
 
 .login-page button[type="button"] {
     margin-top: 14px;
-    padding: 0;
-    border: none;
-    background: none;
-    color: #64748B;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(16, 24, 38, 0.48);
+    color: #fff;
     font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
-    text-decoration: underline;
 }
 
 .login-page button[type="button"]:hover {
-    color: #38b3ff;
+    background: #494cfc;
+    border-color: #494cfc;
 }

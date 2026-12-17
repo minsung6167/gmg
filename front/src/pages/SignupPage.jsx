@@ -40,7 +40,18 @@ function SignupPage() {
     }
 
     return (
-        <div className="page">
+        <div className="page auth-page">
+            <header className="auth-header">
+                <button
+                    type="button"
+                    className="auth-back"
+                    onClick={() => navigate('/login')}
+                    aria-label="로그인으로"
+                >
+                    ‹
+                </button>
+                <span className="auth-brand">GMG</span>
+            </header>
             <div className="signup-fix">
                 <div className="signup-page">
                     <h2>회원가입</h2>
@@ -83,6 +94,9 @@ function SignupPage() {
                         {error && <p className="error">{error}</p>}
                         <button type="submit">회원가입</button>
                     </form>
+                    <button type="button" onClick={() => navigate('/login')}>
+                        로그인
+                    </button>
                 </div>
             </div>
         </div>

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import FooterNavBar from '../components/FooterNavBar'
 import ExpenseItem from '../components/ExpenseItem'
 import { calculateSettlements } from '../utils/settlement'
 import './SettlementPage.css'
@@ -48,7 +47,7 @@ function SettlementPage() {
     const transactions = calculateSettlements(balances)
 
     return (
-        <div className="page">
+        <div className="page gmg-app">
             <div className="settlement-page">
                 <div className="top-bar">
                     <button
@@ -159,7 +158,6 @@ function SettlementPage() {
                     </section>
                 )}
             </div>
-            <FooterNavBar />
         </div>
     )
 }

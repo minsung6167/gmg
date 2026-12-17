@@ -1,43 +1,26 @@
 .page.plan-list-page {
-    --brand: #514bff;
-    --brand-soft: #eef0ff;
-    --text: #171923;
-    --muted: #9298aa;
+    --brand: #494cfc;
+    --text: #fff;
+    --muted: rgba(255, 255, 255, 0.7);
     height: 100vh;
     height: 100dvh;
     min-height: 0;
     padding: 0;
     overflow: hidden;
     color: var(--text);
-    background: #f5f6fa;
+    background:
+        radial-gradient(circle at 50% 12%, rgba(73, 76, 252, 0.22), transparent 38%),
+        linear-gradient(180deg, #1b2c46 0%, #152033 52%, #101826 100%);
 }
 
 .journey-header {
     position: relative;
+    z-index: 2;
     flex-shrink: 0;
-    min-height: 210px;
-    padding: calc(20px + env(safe-area-inset-top)) 21px 45px;
+    min-height: 168px;
+    padding: calc(16px + env(safe-area-inset-top)) 16px 28px;
     color: #fff;
-    background: linear-gradient(135deg, #5955ff, #383bf0);
-    overflow: hidden;
-}
-.journey-header::before {
-    content: '';
-    position: absolute;
-    top: -145px; right: -75px;
-    width: 230px; height: 230px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 50%;
-    box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.035), 0 0 0 55px rgba(255, 255, 255, 0.035);
-}
-.journey-header::after {
-    content: '';
-    position: absolute;
-    right: 20%; bottom: 12px;
-    width: 75px; height: 75px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.045);
-    filter: blur(2px);
+    background: transparent;
 }
 
 .journey-top,
@@ -46,84 +29,90 @@
 
 .journey-back,
 .journey-brand {
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(16, 24, 38, 0.48);
+    box-shadow: 0 8px 20px rgba(8, 12, 22, 0.24);
+    backdrop-filter: blur(16px) saturate(1.15);
 }
 .journey-back {
-    width: 38px; height: 38px;
+    width: 36px; height: 36px;
     display: grid; place-items: center;
-    border-radius: 13px; color: #fff;
-    font-size: 27px; line-height: 1; cursor: pointer;
+    border-radius: 999px; color: #fff;
+    font-size: 24px; line-height: 1; cursor: pointer;
 }
 .journey-brand {
-    padding: 5px 12px; border-radius: 20px;
-    font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+    padding: 8px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.08em;
 }
 
-.journey-heading { margin-top: 28px; padding-bottom: 5px; }
+.journey-heading { margin-top: 22px; }
 .journey-heading > span {
-    color: rgba(255, 255, 255, 0.65);
-    font-size: 10px; font-weight: 800; letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
 }
 .journey-heading h1 {
-    margin: 7px 0; font-size: 28px; font-weight: 800; letter-spacing: -0.05em;
+    margin: 6px 0; font-size: 26px; font-weight: 800; letter-spacing: -0.04em;
+    text-shadow: 0 2px 14px rgba(10, 12, 32, 0.45);
 }
-.journey-heading p { margin: 0; color: rgba(255, 255, 255, 0.8); font-size: 13px; }
+.journey-heading p { margin: 0; color: rgba(255, 255, 255, 0.76); font-size: 13px; }
 
 .journey-content {
     position: relative; z-index: 2;
     flex: 1; min-height: 0;
     display: flex; flex-direction: column;
-    margin-top: -32px; padding: 26px 18px 0;
-    border-radius: 29px 29px 0 0;
-    background: #f8f8fb; overflow: hidden;
+    padding: 8px 12px 0;
+    background: transparent; overflow: hidden;
 }
 
 .journey-summary {
     flex-shrink: 0;
     display: flex; align-items: center; justify-content: space-between;
-    margin: 0 4px 17px;
+    margin: 0 4px 12px;
 }
 .summary-label { color: var(--muted); font-size: 11px; font-weight: 500; }
 .journey-summary h2 {
     margin: 5px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -0.04em;
+    color: #fff;
 }
-.journey-summary h2 strong { color: #504cff; }
+.journey-summary h2 strong { color: #494cfc; }
 
 .add-plan-btn,
 .plan-login-btn {
-    border: none; background: var(--brand); color: #fff; cursor: pointer;
+    border: none; background: #494cfc; color: #fff; cursor: pointer;
 }
 .add-plan-btn {
-    width: 40px; height: 40px; border-radius: 13px;
+    width: 40px; height: 40px; border-radius: 14px;
     font-size: 27px; line-height: 1;
-    box-shadow: 0 5px 12px rgba(81, 75, 255, 0.22);
+    box-shadow: 0 10px 20px rgba(73, 76, 252, 0.28);
 }
 .plan-login-btn {
     margin-top: 18px; padding: 12px 25px;
-    border-radius: 12px; font-weight: 700;
+    border-radius: 14px; font-weight: 700;
 }
 
 .journey-tabs {
     flex-shrink: 0;
-    display: flex; align-items: center; gap: 3px;
-    height: 41px; margin-bottom: 17px; padding: 3px;
-    border-radius: 13px; background: #ededf3;
+    display: flex; align-items: center; gap: 6px;
+    height: 44px; margin-bottom: 12px; padding: 4px;
+    border-radius: 14px;
+    background: rgba(10, 18, 30, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
 }
 .journey-tabs button {
-    flex: 1; height: 35px; border: none; border-radius: 10px;
-    background: transparent; color: var(--muted);
-    font-size: 11px; font-weight: 600; cursor: pointer;
+    flex: 1; height: 34px; border: none; border-radius: 10px;
+    background: transparent; color: rgba(255, 255, 255, 0.78);
+    font-size: 12px; font-weight: 700; cursor: pointer;
 }
 .journey-tabs button.active {
-    background: #fff; color: var(--brand);
-    box-shadow: 0 2px 8px rgba(30, 35, 60, 0.08);
+    background: #494cfc; color: #fff;
 }
 
 .plan-list {
     flex: 1; min-height: 0;
-    display: flex; flex-direction: column; gap: 11px;
-    margin: 0; padding: 0 0 35px; list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+    margin: 0; padding: 0 0 24px; list-style: none;
     overflow-x: hidden; overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none; -ms-overflow-style: none;
@@ -132,74 +121,76 @@
 
 .plan-item-btn {
     width: 100%; min-height: 140px;
-    display: flex; align-items: center; gap: 13px;
-    padding: 6px; border: 1px solid #edf0f5; border-radius: 20px;
-    background: #fff; color: var(--text); text-align: left;
-    box-shadow: 0 5px 15px rgba(30, 40, 70, 0.035); cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 18px;
+    background: rgba(10, 18, 30, 0.14); color: #fff; text-align: left;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    cursor: pointer;
 }
-.plan-item-btn:hover { border-color: #d9d7ff; transform: translateY(-1px); }
+.plan-item-btn:hover { border-color: #494cfc; }
 
 .plan-image {
     position: relative; flex-shrink: 0;
-    width: 118px; height: 127px; overflow: hidden;
-    border-radius: 14px; background: #e8ebf2;
+    width: 108px; height: 118px; overflow: hidden;
+    border-radius: 14px; background: #1d3348;
 }
 .plan-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
 .plan-badge {
-    position: absolute; top: 9px; left: 8px; z-index: 1;
-    padding: 5px 9px; border-radius: 8px; font-size: 9px; font-weight: 800;
+    position: absolute; top: 8px; left: 8px; z-index: 1;
+    padding: 5px 8px; border-radius: 999px; font-size: 10px; font-weight: 800;
 }
-.plan-badge--upcoming { background: #fff; color: var(--brand); }
-.plan-badge--ongoing { background: var(--brand); color: #fff; }
-.plan-badge--done { background: rgba(30, 34, 50, 0.65); color: #fff; }
+.plan-badge--upcoming { background: rgba(16, 24, 38, 0.48); color: #fff; backdrop-filter: blur(8px); }
+.plan-badge--ongoing { background: #494cfc; color: #fff; }
+.plan-badge--done { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
 
 .plan-card-info {
     min-width: 0; flex: 1;
     display: flex; flex-direction: column; align-items: flex-start;
-    gap: 7px; padding: 8px 0;
+    gap: 6px; padding: 6px 0;
 }
-.plan-year { color: #8992ad; font-size: 10px; font-weight: 500; }
+.plan-year { color: rgba(255, 255, 255, 0.62); font-size: 11px; font-weight: 500; }
 .plan-region {
     max-width: 100%; overflow: hidden;
-    font-size: 20px; font-weight: 800; letter-spacing: -0.04em;
+    font-size: 18px; font-weight: 800; letter-spacing: -0.03em;
     text-overflow: ellipsis; white-space: nowrap;
 }
 .plan-date {
     display: flex; align-items: center; gap: 6px;
-    margin-top: 3px; color: #414a68;
-    font-size: 10px; font-weight: 500; white-space: nowrap;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px; font-weight: 500; white-space: nowrap;
 }
-.calendar-icon { flex-shrink: 0; color: #5550ff; }
-.plan-duration { padding-left: 18px; color: #929bb1; font-size: 10px; }
+.plan-duration { color: rgba(255, 255, 255, 0.62); font-size: 11px; }
 
 .plan-filter-chips { display: flex; flex-wrap: wrap; gap: 4px; max-width: 100%; }
 .plan-filter-chip {
     padding: 3px 8px; border-radius: 999px;
-    background: var(--brand-soft); color: var(--brand);
-    font-size: 9px; font-weight: 600;
+    background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff;
+    font-size: 10px; font-weight: 600;
 }
 
 .plan-arrow {
     align-self: flex-start; flex-shrink: 0;
-    width: 21px; height: 21px; display: grid; place-items: center;
-    margin: 10px 8px 0 0; border-radius: 50%;
-    background: #f2f3f7; color: #a1a7b5; font-size: 18px;
+    width: 22px; height: 22px; display: grid; place-items: center;
+    margin: 10px 6px 0 0; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 16px;
 }
 
 .plan-empty {
     flex: 1; min-height: 0;
-    margin: 0 0 25px; padding: 45px 15px;
-    border-radius: 18px; background: #fff;
-    color: var(--muted); font-size: 14px; text-align: center; overflow-y: auto;
+    margin: 0 0 16px; padding: 36px 15px;
+    border-radius: 18px;
+    background: rgba(10, 18, 30, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    color: rgba(255, 255, 255, 0.78); font-size: 14px; text-align: center; overflow-y: auto;
 }
 .plan-empty p { margin: 0; }
 
 @media (max-width: 380px) {
-    .journey-header { height: 200px; }
-    .journey-content { padding-right: 13px; padding-left: 13px; }
-    .plan-image { width: 105px; height: 120px; }
+    .plan-image { width: 96px; height: 110px; }
     .plan-item-btn { gap: 10px; }
-    .plan-region { font-size: 18px; }
-    .plan-date { font-size: 9px; }
+    .plan-region { font-size: 17px; }
 }

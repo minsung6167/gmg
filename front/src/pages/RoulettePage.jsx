@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import FooterNavBar from '../components/FooterNavBar'
 import arrowLeft from '../assets/arrow-left.svg'
 import plus from '../assets/plus.svg'
 import rotateCw from '../assets/rotate-cw.svg'
@@ -100,7 +99,7 @@ function RoulettePage() {
     }
 
     return (
-        <div className="page">
+        <div className="page gmg-app">
             <div className="roulette-page">
                 <div className="top-bar">
                     <button
@@ -174,7 +173,6 @@ function RoulettePage() {
                     )}
                 </section>
             </div>
-            <FooterNavBar />
         </div>
     )
 }
