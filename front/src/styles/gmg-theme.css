@@ -1,0 +1,136 @@
+:root {
+    --gmg: #494cfc;
+    --gmg-bg: #152033;
+    --gmg-panel: rgba(10, 18, 30, 0.14);
+    --gmg-control: rgba(255, 255, 255, 0.16);
+    --gmg-control-line: rgba(255, 255, 255, 0.34);
+    --gmg-pill: rgba(16, 24, 38, 0.48);
+    --gmg-line: rgba(255, 255, 255, 0.28);
+    --gmg-text: #fff;
+    --gmg-muted: rgba(255, 255, 255, 0.72);
+}
+
+.page.auth-page,
+.page.gmg-app,
+.page.plan-list-page,
+.page:has(> .home-page),
+.page:has(> .plan-after),
+.page:has(> .plan-before),
+.page:has(> .result-page) {
+    color: var(--gmg-text);
+    background:
+        radial-gradient(circle at 50% 12%, rgba(73, 76, 252, 0.22), transparent 38%),
+        linear-gradient(180deg, #1b2c46 0%, #152033 52%, #101826 100%);
+}
+
+.page.auth-page {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.auth-header,
+.gmg-app .gmg-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 0;
+}
+
+.auth-back,
+.auth-brand,
+.gmg-app .gmg-back,
+.gmg-app .back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: var(--gmg-pill);
+    box-shadow: 0 8px 20px rgba(8, 12, 22, 0.24);
+    backdrop-filter: blur(16px) saturate(1.15);
+    color: #fff;
+}
+
+.auth-back,
+.gmg-app .gmg-back,
+.gmg-app .back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.auth-brand {
+    min-width: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.page.gmg-app .filter-summary,
+.page:has(> .plan-after) .filter-summary,
+.page:has(> .plan-before) .filter-summary,
+.page:has(> .result-page) .filter-summary {
+    width: calc(100% - 24px);
+    margin: 12px;
+    border-radius: 16px;
+    background: var(--gmg-panel);
+    border: 1px solid var(--gmg-line);
+    box-shadow: none;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.page.gmg-app .plan-region-name,
+.page.gmg-app .fav-title,
+.page.gmg-app .list-title,
+.page.gmg-app h2,
+.page.gmg-app h3,
+.page:has(> .plan-after) .plan-region-name,
+.page:has(> .plan-before) .plan-region-name,
+.page:has(> .plan-before) .fav-title,
+.page:has(> .result-page) .list-title,
+.page:has(> .plan-after) h2,
+.page:has(> .plan-after) h3,
+.page:has(> .plan-before) h2,
+.page:has(> .plan-before) h3,
+.page:has(> .result-page) h2,
+.page:has(> .result-page) h3 {
+    color: #fff;
+}
+
+.gmg-status {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: rgba(255, 255, 255, 0.82);
+    text-align: center;
+}
+
+.main-layout {
+    background: transparent;
+}
+
+.footer-nav {
+    background: rgba(16, 24, 38, 0.55);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(16px) saturate(1.15);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.nav-item {
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.nav-item.active {
+    color: #494cfc;
+}
+
+.nav-indicator {
+    background: #494cfc;
+}

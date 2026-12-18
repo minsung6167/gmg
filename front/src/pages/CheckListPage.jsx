@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import FooterNavBar from '../components/FooterNavBar'
 import arrowLeft from '../assets/arrow-left.svg'
 import plus from '../assets/plus.svg'
 import trash from '../assets/trash.svg'
@@ -36,7 +35,7 @@ function ChecklistPage() {
     const percent = total > 0 ? Math.round((doneCount / total) * 100) : 0
 
     return (
-        <div className="page">
+        <div className="page gmg-app">
             <div className="checklist-page">
                 <div className="top-bar">
                     <button
@@ -106,7 +105,6 @@ function ChecklistPage() {
                     </div>
                 </section>
             </div>
-            <FooterNavBar />
         </div>
     )
 }
